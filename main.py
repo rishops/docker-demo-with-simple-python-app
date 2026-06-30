@@ -1,6 +1,8 @@
 import logging
+import random
 import subprocess
 
+import pycountry
 from flask import Flask, request, jsonify
 
 app = Flask(__name__)
@@ -17,6 +19,13 @@ def unsafe():
     # B602: subprocess call with shell=True identified, security issue.
     subprocess.call(cmd, shell=True)
     return 'Command executed'
+
+@app.route('/random_country')
+def random_country():
+    """Return a random country name."""
+    countries = list(pycountry.countries)
+    country = random.choice(countries)
+    return country.name
 
 @app.errorhandler(500)
 def server_error(e):
