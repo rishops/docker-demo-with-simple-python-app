@@ -10,6 +10,11 @@ def hello():
     """Return a friendly HTTP greeting."""
     return 'Hello World'
 
+@app.route('/health')
+def health_check():
+    """Return a 200 OK status."""
+    return jsonify({"status": "ok"})
+
 @app.route('/unsafe')
 def unsafe():
     """Demonstrate a command injection vulnerability."""
