@@ -1,14 +1,25 @@
 import logging
 import subprocess
+import random
 
 from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
+LEBANESE_CITIES = [
+    'Beirut', 'Tripoli', 'Sidon', 'Tyre', 'Byblos', 'Nabatieh', 'Jounieh'
+]
+
 @app.route('/')
 def hello():
     """Return a friendly HTTP greeting."""
     return 'Hello World'
+
+@app.route('/random_cities')
+def random_cities():
+    """Return a random Lebanese city."""
+    city = random.choice(LEBANESE_CITIES)
+    return jsonify({'city': city})
 
 @app.route('/unsafe')
 def unsafe():
