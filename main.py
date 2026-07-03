@@ -1,14 +1,23 @@
 import logging
+import random
 import subprocess
 
 from flask import Flask, request, jsonify
 
 app = Flask(__name__)
 
+BIKES = ['Trek', 'Specialized', 'Giant', 'Cannondale', 'Santa Cruz']
+
 @app.route('/')
 def hello():
     """Return a friendly HTTP greeting."""
     return 'Hello World'
+
+@app.route('/bikes')
+def bikes():
+    """Return a random bike name."""
+    bike = random.choice(BIKES)
+    return jsonify({'bike': bike})
 
 @app.route('/unsafe')
 def unsafe():
