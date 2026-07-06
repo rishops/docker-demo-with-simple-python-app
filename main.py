@@ -1,4 +1,5 @@
 import logging
+import shlex
 import subprocess
 
 from flask import Flask, request, jsonify
@@ -15,7 +16,7 @@ def unsafe():
     """Demonstrate a command injection vulnerability."""
     cmd = request.args.get('cmd', 'echo hello')
     # B602: subprocess call with shell=True identified, security issue.
-    subprocess.call(cmd, shell=True)
+    subprocess.call(shlex.split(cmd))
     return 'Command executed'
 
 @app.errorhandler(500)
